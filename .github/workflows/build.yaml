@@ -1,4 +1,4 @@
-# Beta auto-deploy: every push to the `v2-beta` branch runs lint + test, and
+# Beta auto-deploy: every push to the `main-v2` trunk runs lint + test, and
 # only if both pass builds web + api with an immutable tag (beta-<sha>) and
 # commits the new tag into the gitops beta overlay (gitops `beta` branch).
 # ArgoCD picks up the commit and syncs.
@@ -6,7 +6,7 @@ name: Build & deploy beta
 
 on:
   push:
-    branches: [v2-beta]
+    branches: [main-v2]
 
 permissions:
   contents: read
